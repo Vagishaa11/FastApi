@@ -1,18 +1,18 @@
 from fastapi import FastAPI ,Path,HTTPException,Query
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel ,Field,computed_field
-from typing import List, Annotated , Literal
+from typing import List, Annotated , Literal ,Optional
 import json 
 
 app = FastAPI()
 
 class Patient(BaseModel):
-    id: Annotated[str, Field(description="Unique identifier for the patient", example="P001")]
-    name: Annotated[str, Field(description="Full name of the patient")]
-    city: Annotated[str, Field(description="City of residence of the patient")]
-    age: Annotated[int, Field(description="Age of the patient", gt=0,lt=120)]
-    gender: Annotated[Literal['Male', 'Female', 'Other'], Field(description="Gender of the patient")]
-    height: Annotated[float, Field(description="Height of the patient in centimeters", gt=0)]
+    id: Annotated[str, Field(..., description="Unique identifier for the patient", example="P001")]
+    name: Annotated[str, Field(..., description="Full name of the patient")]
+    city: Annotated[str, Field(..., description="City of residence of the patient")]
+    age: Annotated[int, Field(..., description="Age of the patient", gt=0,lt=120)]
+    gender: Annotated[Literal['Male', 'Female', 'Other'], Field(..., description="Gender of the patient")]
+    height: Annotated[float, Field(..., description="Height of the patient in centimeters", gt=0)]
     weight: Annotated[float, Field(description="Weight of the patient in kilograms", gt=0)]
     
 
@@ -33,6 +33,15 @@ class Patient(BaseModel):
             return "Overweight"
         else:
             return "Obese"
+        
+class PatientUpdate(BaseModel):
+    name: Annotated[Optional[str], Field(default=None, description="Full name of the patient")]
+    city: Annotated[Optional[str], Field(default=None, description="City of residence of the patient")]
+    age: Annotated[Optional[int], Field(default=None, description="Age of the patient", gt=0,lt=120)]
+    gender: Annotated[Optional[Literal['Male', 'Female', 'Other']], Field(default=None, description="Gender of the patient")]
+    height: Annotated[Optional[float], Field(default=None, description="Height of the patient in centimeters", gt=0)]
+    weight: Annotated[Optional[float], Field(default=None, description="Weight of the patient in kilograms", gt=0)]
+
 def load_data():
     with open('patients.json', 'r') as f:
         data= json.load(f)
