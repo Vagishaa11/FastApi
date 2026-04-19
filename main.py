@@ -120,10 +120,34 @@ def update_patient(patient_id: str,patient_update: PatientUpdate):
     update_data = patient_update.model_dump(exclude_unset=True)
     
     for key, value in update_data.items():
-        if value is not None:
-            existing_patient_info[key] = value
+        existing_patient_info[key] = value
+
+    # existing_patient_info -> pydantic object -> updated bmi + verdict ->
+    # pydantic object -> dict -> save to file
+    existing_patient_info['id'] = patient_id
+    patient_pydantic_object = Patient(**existing_patient_info)
+    patient_pydantic_object.model_dump(exclude=['id'])
+
     # save the updated patient data back to the file
-    data[patient_id] = updated_patient
+    data[patient_id] = existing_patient_info
+    save_data(data)
+
+    
+    return JSONResponse(status_code=200, content={"message": "Patient updated successfully"})
+
+@app.delete('/delete/{patient_id}')
+def delete_patient(patient_id: str):
+    # load existing data
+    data = load_data()
+    
+    # check if patient exists
+    if patient_id not in data:
+        raise HTTPException(status_code=404, detail="Patient not found")
+    
+    # delete the patient from the data
+    del data[patient_id]
+    
+    # save the updated data back to the file
     save_data(data)
     
-    return {"message": "Patient updated successfully"}
+    return JSONResponse(status_code=200, content={"message": "Patient deleted successfully"})

@@ -1,13 +1,14 @@
 {
     "P001": {
-        "name": "Ananya Verma",
-        "city": "Guwahati",
-        "age": 28,
-        "gender": "female",
-        "height": 1.65,
-        "weight": 90.0,
+        "name": "Vagisha",
+        "city": "string",
+        "age": 1,
+        "gender": "Female",
+        "height": 1.0,
+        "weight": 1.0,
         "bmi": 33.06,
-        "verdict": "Obese"
+        "verdict": "Obese",
+        "id": "P001"
     },
     "P002": {
         "name": "Ravi Mehta",
