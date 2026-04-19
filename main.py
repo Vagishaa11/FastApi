@@ -1,4 +1,4 @@
-from fastapi import FastAPIreturn ,Path,HTTPException,Query
+from fastapi import FastAPI ,Path,HTTPException,Query
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel ,Field,computed_field
 from typing import List, Annotated , Literal
@@ -14,7 +14,7 @@ class Patient(BaseModel):
     gender: Annotated[Literal['Male', 'Female', 'Other'], Field(description="Gender of the patient")]
     height: Annotated[float, Field(description="Height of the patient in centimeters", gt=0)]
     weight: Annotated[float, Field(description="Weight of the patient in kilograms", gt=0)]
-    bmi: float
+    
 
     @computed_field
     @property
