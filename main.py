@@ -1,4 +1,5 @@
 from fastapi import FastAPIreturn ,Path,HTTPException,Query
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel ,Field,computed_field
 from typing import List, Annotated , Literal
 import json 
@@ -36,6 +37,10 @@ def load_data():
     with open('patients.json', 'r') as f:
         data= json.load(f)
         return data
+
+def save_data(data):
+    with open('patients.json', 'w') as f:
+        json.dump(data, f)
 
 @app.get("/")
 
@@ -84,8 +89,7 @@ def create_patient(patient: Patient):
     if patient.id in data:
         raise HTTPException(status_code=400, detail="Patient with this ID already exists")
     # add new patient to the data
-    data[patient.id]=patient.dict()
-    with open('patients.json', 'w') as f:
-        json.dump(data,f,indent=4)
-    
-    return {"message": "Patient created successfully", "patient": patient.dict()}
+    data[patient.id]=patient.model_dump(exclude=['id'])
+    # save the updated data back to the file
+    save_data(data)
+    return JSONResponse(status_code=201, content={"message": "Patient created successfully"})
