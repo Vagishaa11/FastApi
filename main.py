@@ -1,7 +1,19 @@
 from fastapi import FastAPI ,Path,HTTPException,Query
+from pydantic import BaseModel ,Field
+from typing import List, Annotated
 import json 
 
 app = FastAPI()
+
+class Patient(BaseModel):
+    id: Annotated[str, Field(description="Unique identifier for the patient", example="P001")]
+    name: Annotated[str, Field(description="Full name of the patient")]
+    city: Annotated[str, Field(description="City of residence of the patient")]
+    age: Annotated[int, Field(description="Age of the patient", gt=0,lt=120)]
+    gender: str
+    height: float
+    weight: float
+    bmi: float
 
 def load_data():
     with open('patients.json', 'r') as f:
