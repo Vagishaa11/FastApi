@@ -114,13 +114,14 @@ def update_patient(patient_id: str,patient_update: PatientUpdate):
         raise HTTPException(status_code=404, detail="Patient not found")
     
     # get the existing patient data
-    existing_patient = data[patient_id]
+    existing_patient_info = data[patient_id]
     
     # update the patient data with the new values
-    updated_patient = existing_patient.copy()
     update_data = patient_update.model_dump(exclude_unset=True)
-    updated_patient.update(update_data)
     
+    for key, value in update_data.items():
+        if value is not None:
+            existing_patient_info[key] = value
     # save the updated patient data back to the file
     data[patient_id] = updated_patient
     save_data(data)
