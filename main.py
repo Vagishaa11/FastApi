@@ -102,3 +102,27 @@ def create_patient(patient: Patient):
     # save the updated data back to the file
     save_data(data)
     return JSONResponse(status_code=201, content={"message": "Patient created successfully"})
+
+
+@app.put('/edit/{patient_id}')
+def update_patient(patient_id: str,patient_update: PatientUpdate):
+    # load existing data
+    data = load_data()
+    
+    # check if patient exists
+    if patient_id not in data:
+        raise HTTPException(status_code=404, detail="Patient not found")
+    
+    # get the existing patient data
+    existing_patient = data[patient_id]
+    
+    # update the patient data with the new values
+    updated_patient = existing_patient.copy()
+    update_data = patient_update.model_dump(exclude_unset=True)
+    updated_patient.update(update_data)
+    
+    # save the updated patient data back to the file
+    data[patient_id] = updated_patient
+    save_data(data)
+    
+    return {"message": "Patient updated successfully"}
